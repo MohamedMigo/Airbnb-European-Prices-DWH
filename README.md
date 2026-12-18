@@ -1,7 +1,7 @@
 # European Airbnb Market Analysis - DWH Project
 
 ## Overview
-This project builds an end-to-end Data Warehouse for analyzing over 52,000 Airbnb listings across 10 European cities. The architecture follows the **Medallion Architecture** (Bronze, Silver, Gold).
+This project builds an end-to-end Data Warehouse for analyzing 51,707 cleaned Airbnb records across 10 European cities. The architecture follows the **Medallion Architecture** (Bronze, Silver, Gold).
 
 ## Project Structure
 - **`1_bronze_layer/`**: Raw CSV data ingestion.
@@ -11,7 +11,16 @@ This project builds an end-to-end Data Warehouse for analyzing over 52,000 Airbn
 - **`other_scripts/`**: Additional exploratory and web scraping scripts.
 
 ## How to Run
-1. Start with the `1_bronze_layer` to view the raw ingestion.
-2. Run the cleaning scripts in the `2_silver_layer`.
-3. Execute `star_schema.sql` in the `3_gold_layer` on your preferred data warehouse (e.g., Snowflake, PostgreSQL).
-4. Open the `.pbix` file in the `4_powerbi_dashboard` folder to view the insights.
+
+From the repository root, with Python and `pandas` installed:
+
+```sh
+python -m pip install pandas
+(cd 1_bronze_layer && python ingest_bronze.py)
+(cd 2_silver_layer && python process_silver.py)
+(cd 3_gold_layer && python build_gold_dwh.py)
+```
+
+These commands regenerate the Bronze and Silver outputs, the Gold fact dataset, and a grouped summary. The Gold output was verified locally: 51,707 records across 10 cities. The SQL file is a reference schema and is not needed to reproduce the CSV pipeline. The included city enrichment is reused; a live scraping run is not required.
+
+Open `4_powerbi_dashboard/powerbi_dashboard_airbnb.pbix` in Power BI Desktop to inspect the dashboard. If refreshing the existing report, point its Power Query sources at the local files after cloning. The CSV pipeline here was tested independently; rendering the PBIX was not tested in this environment.
